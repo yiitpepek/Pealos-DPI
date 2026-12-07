@@ -1,0 +1,193 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import TitleBar from '../components/TitleBar';
+import ControlPanel from '../components/ControlPanel';
+import SettingsPanel from '../components/SettingsPanel';
+import LogsPanel from '../components/LogsPanel';
+import StatsPanel from '../components/StatsPanel';
+import InfoPanel from '../components/InfoPanel';
+import UpdateBanner from '../components/UpdateBanner';
+import Onboarding from '../components/Onboarding';
+import BlockedNotice from '../components/BlockedNotice';
+import Appearance from '../components/Appearance';
+import { ChartIcon, InfoIcon, LogsIcon, SettingsIcon, ShieldIcon } from '../components/icons';
+import { useLanguage } from '../contexts/LanguageContext';
+
+/* Relative path: the exported app is loaded from file://, where "/logo.png"
+   would resolve to the filesystem root. */
+const LOGO_SRC = './logo.png';
+const CODESHARE_URL = 'https://codeshare.me';
+
+/* "A {brand} product": the translation decides where the brand goes. */
+function Footer({ t }) {
+  const [before, after = ''] = t('footerProduct').split('{brand}');
+  return (
+    // Its own strip, with the text centred in it: a hairline above keeps it
+    // apart from the tab labels, which it otherwise sat right under.
+    <footer className="no-drag shrink-0 px-4 py-1.5 text-center text-[11px] leading-snug"
+            style={{ background: 'var(--bg-sunk)', color: 'var(--text-faint)', borderTop: '1px solid var(--line)' }}>
+      {before}
+      <a href={CODESHARE_URL} target="_blank" rel="noreferrer" dir="ltr"
+         className="footer-link font-semibold" style={{ color: 'var(--text-dim)' }}>Pealos Labs</a>
+      {after}
+    </footer>
+  );
+}
+
+export default function Home() {
+  const [activeTab, setActiveTab] = useState('control');
+  const { t, isLoaded } = useLanguage();
+  const [dpiStatus, setDpiStatus] = useState({ active: false, stats: {} });
+  const [version, setVersion] = useState(null);
+
+  useEffect(() => {
+    const check = async () => {
+      if (typeof window !== 'undefined' && window.electron?.getDPIStatus) {
+        try { setDpiStatus(await window.electron.getDPIStatus()); } catch {}
+      }
+    };
+    const loadInfo = async () => {
+      if (typeof window !== 'undefined' && window.electron?.getAppInfo) {
+        try { const i = await window.electron.getAppInfo(); if (i?.version) setVersion(i.version); } catch {}
+      }
+    };
+    check(); loadInfo();
+    if (typeof window !== 'undefined' && window.electron?.onDPIStatusChanged) {
+      window.electron.onDPIStatusChanged(() => check());
+    }
+    const iv = setInterval(check, 1000);
+    return () => {
+      clearInterval(iv);
+      if (typeof window !== 'undefined' && window.electron?.removeDPIStatusListener) {
+        window.electron.removeDPIStatusListener();
+      }
+    };
+  }, []);
+
+  // The main process closes this window when it goes unused (main.js):
+  // tell it about use, at most every 20 s, and save what is being typed
+  // before it goes (fields save when they lose focus).
+  useEffect(() => {
+    const e = typeof window !== 'undefined' ? window.electron : null;
+    if (!e?.uiActive) return undefined;
+    let last = 0;
+    const seen = () => { const now = Date.now(); if (now - last > 20000) { last = now; e.uiActive(); } };
+    const kinds = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'];
+    kinds.forEach((k) => window.addEventListener(k, seen, { passive: true, capture: true }));
+    e.onRelease?.(() => { try { document.activeElement?.blur?.(); } catch {} });
+    return () => kinds.forEach((k) => window.removeEventListener(k, seen, { capture: true }));
+  }, []);
+
+  const refresh = async () => {
+    if (typeof window !== 'undefined' && window.electron?.getDPIStatus) {
+      try { setDpiStatus(await window.electron.getDPIStatus()); } catch {}
+    }
+  };
+
+  const active = !!dpiStatus.active;
+
+  const nav = [
+    { id: 'control',  label: t('navProtection'), Icon: ShieldIcon },
+    { id: 'stats',    label: t('navStats'),      Icon: ChartIcon },
+    { id: 'settings', label: t('navSettings'),   Icon: SettingsIcon },
+    { id: 'logs',     label: t('navLogs'),       Icon: LogsIcon },
+    { id: 'info',     label: t('navInfo'),       Icon: InfoIcon },
+  ];
+
+  return (
+    <div className="shell" style={{ opacity: isLoaded ? 1 : 0 }}>
+      <TitleBar />
+
+      {/* Header: logo, wordmark, status */}
+      <header className="no-drag flex items-center gap-3 px-4 py-3 sm:px-5">
+        <div className="relative h-9 w-9 shrink-0">
+          <img src={LOGO_SRC} alt="" draggable={false} className="h-full w-full select-none object-contain" />
+          <span
+            aria-hidden
+            className="absolute -end-0.5 -top-0.5 h-3 w-3 rounded-full border-2"
+            style={{
+              background: active ? 'var(--ok)' : 'var(--danger)',
+              borderColor: 'var(--bg)',
+              boxShadow: active ? '0 0 8px var(--ok)' : 'none',
+            }}
+          />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <h1 className="text-[15px] font-semibold leading-tight tracking-tight" style={{ color: 'var(--text)' }}>Pealos</h1>
+            {version && (
+              <span className="num truncate text-[11px]" dir="ltr" style={{ color: 'var(--text-faint)' }}>v{version}</span>
+            )}
+          </div>
+          <p className="truncate text-[11.5px] leading-snug" title={t('tagline')} style={{ color: 'var(--text-dim)' }}>{t('tagline')}</p>
+        </div>
+        <span
+          role="status"
+          className="inline-flex max-w-[45%] shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium leading-tight"
+          style={{
+            background: active ? 'var(--ok-soft)' : 'var(--danger-soft)',
+            color: active ? 'var(--ok)' : 'var(--danger)',
+          }}
+          title={active ? t('active') : t('inactive')}
+        >
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: 'currentColor' }} />
+          <span className="truncate">{active ? t('active') : t('inactive')}</span>
+        </span>
+      </header>
+
+      <Appearance />
+
+      <Onboarding onNavigate={setActiveTab} />
+
+      {/* Notices sit apart from the header above them, as from the content
+          below; with none showing, the space goes too. */}
+      <div className="pt-3 empty:hidden">
+        <BlockedNotice onNavigate={setActiveTab} active={active} />
+        <UpdateBanner />
+      </div>
+
+      {/* Content */}
+      <main
+        key={activeTab}
+        id="main"
+        className="scroll rise min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-4 sm:px-5"
+      >
+        {activeTab === 'control'  && <ControlPanel dpiStatus={dpiStatus} onStatusChange={refresh} />}
+        {activeTab === 'stats'    && <StatsPanel active={active} />}
+        {activeTab === 'settings' && <SettingsPanel active={active} />}
+        {activeTab === 'logs'     && <LogsPanel />}
+        {activeTab === 'info'     && <InfoPanel dpiStatus={dpiStatus} version={version} />}
+      </main>
+
+      {/* Bottom navigation */}
+      <nav
+        className="no-drag grid shrink-0 grid-cols-5 border-t"
+        style={{ borderColor: 'var(--line)', background: 'var(--bg-sunk)',
+                 paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        {nav.map(({ id, label, Icon }) => {
+          const on = activeTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setActiveTab(id)}
+              data-tour={`nav-${id}`}
+              aria-current={on ? 'page' : undefined}
+              title={label}
+              className="nav-btn flex min-w-0 flex-col items-center justify-start gap-1 px-1 pb-2 pt-2.5"
+            >
+              <Icon className="h-[22px] w-[22px]" />
+              <span className="nav-label line-clamp-2 w-full text-center text-[10.5px] font-medium leading-[1.25] wrap-anywhere">
+                {label}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+
+      <Footer t={t} />
+    </div>
+  );
+}

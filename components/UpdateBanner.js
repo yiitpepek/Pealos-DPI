@@ -1,0 +1,97 @@
+'use client';
+
+import { useLanguage } from '../contexts/LanguageContext';
+import { DownloadIcon, ExternalLinkIcon, RefreshIcon } from './icons';
+import { RELEASES_URL, updateActions, useCountdown, useUpdate } from './useUpdate';
+
+/* Shown above the content while an update is available, downloading or ready. */
+export default function UpdateBanner() {
+  const { t } = useLanguage();
+  const u = useUpdate();
+  const seconds = useCountdown(u?.status === 'ready' ? u.restartAt : null);
+  if (!u || !['available', 'downloading', 'ready', 'manual'].includes(u.status)) return null;
+
+  const version = u.version;
+  let text;
+  let detail = null;
+  let actions = null;
+
+  if (u.status === 'downloading') {
+    text = t('updDownloading', { version, percent: u.percent || 0 });
+  } else if (u.status === 'ready') {
+    text = seconds != null ? t('updRestartIn', { seconds }) : t('updReady', { version });
+    if (seconds == null) detail = t('updLaterHint');
+    actions = (
+      <>
+        <button type="button" onClick={updateActions.install} className="btn btn-primary rounded-[8px] px-3 py-1.5 text-[12.5px] font-semibold">
+          {t('updRestartNow')}
+        </button>
+        {seconds != null && (
+          <button type="button" onClick={updateActions.postpone} className="btn btn-ghost rounded-[8px] px-3 py-1.5 text-[12.5px] font-medium">
+            {t('updLater')}
+          </button>
+        )}
+      </>
+    );
+  } else if (u.status === 'manual') {
+    text = t('updAvailable', { version });
+    detail = t('updManual');
+    actions = (
+      <a href={RELEASES_URL} target="_blank" rel="noreferrer" className="btn btn-primary inline-flex items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[12.5px] font-semibold">
+        <ExternalLinkIcon className="h-3.5 w-3.5" />{t('updOpenDownload')}
+      </a>
+    );
+  } else {
+    text = t('updAvailable', { version });
+    actions = (
+      <button type="button" onClick={updateActions.download} className="btn btn-primary inline-flex items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[12.5px] font-semibold">
+        <DownloadIcon className="h-3.5 w-3.5" />{t('updDownload')}
+      </button>
+    );
+  }
+
+  const downloading = u.status === 'downloading';
+
+  /* The message is never cut: "Restarting for the update in 54 s" with its
+   * end missing says nothing. It takes the room it needs, and the buttons
+   * move under it when the window is too narrow for both on one line. The
+   * download progress is a hairline along the bottom edge rather than a row
+   * of its own. */
+  return (
+    <div
+      role="status"
+      className="no-drag relative mx-4 mb-3 overflow-hidden rounded-[var(--radius-sm)] border py-2 pl-3 pr-2 sm:mx-5"
+      style={{ background: 'var(--accent-soft)', borderColor: 'var(--accent-line)' }}
+    >
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+        <RefreshIcon
+          className={`h-4 w-4 shrink-0 ${downloading ? 'spin' : ''}`}
+          style={{ color: 'var(--accent)' }}
+        />
+        <span
+          className="min-w-[14rem] flex-1 text-[13px] font-medium leading-snug wrap-anywhere"
+          style={{ color: 'var(--text)' }}
+        >
+          {text}
+        </span>
+        {actions && <span className="ms-auto flex shrink-0 items-center gap-1.5">{actions}</span>}
+      </div>
+
+      {/* Only the cases that genuinely need a second line get one. */}
+      {detail && !downloading && (
+        <p className="mt-1 pl-[26px] text-[12px] leading-snug" style={{ color: 'var(--text-dim)' }}>
+          {detail}
+        </p>
+      )}
+
+      {downloading && (
+        <div className="absolute inset-x-0 bottom-0 h-[2px]" style={{ background: 'var(--line)' }}>
+          <div
+            className="h-full transition-[width] duration-300"
+            style={{ width: `${u.percent || 0}%`, background: 'var(--accent)' }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
