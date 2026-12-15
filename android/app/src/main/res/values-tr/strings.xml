@@ -104,6 +104,12 @@
     <string name="stratSplitMid">SNI ortasından böl</string>
     <string name="stratSplitSni">SNI noktasından böl</string>
     <string name="strategy">Atlatma stratejisi</string>
+    <string name="strategy_multidisorder">Çoklu Ters Sıralama (Multi-Disorder)</string>
+    <string name="strategy_multisplit">Çoklu TCP Bölme (Multi-Split)</string>
+    <string name="strategy_multisplit_tlsrec">Çoklu Bölme + TLS Kayıt Bölme</string>
+    <string name="strategy_split_disorder_tlsrec">TLS Kayıt Bölme + Ters Sıra (Hibrit)</string>
+    <string name="strategy_tlsrec_sni">TLS Kayıt Bölme (SNI Başı)</string>
+    <string name="strategy_tlsrec_sni_mid">TLS Kayıt Bölme (SNI Ortası)</string>
     <string name="tagline">Görünmez. Durdurulamaz.</string>
     <string name="testing">Test ediliyor…</string>
     <string name="totalCount">Toplam: {count}</string>

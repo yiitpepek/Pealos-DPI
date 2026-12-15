@@ -237,6 +237,12 @@ class SettingsActivity : Activity() {
         "split-sni-mid" -> R.string.stratSplitMid
         "double-split" -> R.string.stratDoubleSplit
         "split2" -> R.string.stratSplit2
+        "tlsrec-sni-mid" -> R.string.strategy_tlsrec_sni_mid
+        "tlsrec-sni" -> R.string.strategy_tlsrec_sni
+        "split-disorder-tlsrec" -> R.string.strategy_split_disorder_tlsrec
+        "multisplit" -> R.string.strategy_multisplit
+        "multidisorder" -> R.string.strategy_multidisorder
+        "multisplit-tlsrec" -> R.string.strategy_multisplit_tlsrec
         else -> R.string.stratAuto
     }
 

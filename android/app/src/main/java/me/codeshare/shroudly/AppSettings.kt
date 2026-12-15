@@ -39,6 +39,12 @@ object AppSettings {
         Strategy("split-sni-mid", "stratSplitMid", "split(sni_mid)", false),
         Strategy("double-split", "stratDoubleSplit", "split(1),split(sni)", false),
         Strategy("split2", "stratSplit2", "split(2)", false),
+        Strategy("tlsrec-sni-mid", "strategy_tlsrec_sni_mid", "tlsrec(sni_mid)", false),
+        Strategy("tlsrec-sni", "strategy_tlsrec_sni", "tlsrec(sni)", false),
+        Strategy("split-disorder-tlsrec", "strategy_split_disorder_tlsrec", "tlsrec(sni_mid),disorder(sni)", false),
+        Strategy("multisplit", "strategy_multisplit", "split(1),split(sni),split(sni_mid)", false),
+        Strategy("multidisorder", "strategy_multidisorder", "disorder(1),disorder(sni),disorder(sni_mid)", false),
+        Strategy("multisplit-tlsrec", "strategy_multisplit_tlsrec", "tlsrec(sni_mid),split(1),split(sni)", false),
         // Off: connections untouched, encrypted DNS only (issue #37).
         Strategy("none", "stratNone", "none", false),
     )

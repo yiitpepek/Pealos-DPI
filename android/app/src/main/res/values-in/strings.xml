@@ -104,6 +104,12 @@
     <string name="stratSplitMid">Pecah di tengah SNI</string>
     <string name="stratSplitSni">Pecah di SNI</string>
     <string name="strategy">Strategi penembusan</string>
+    <string name="strategy_multidisorder">Multi-Segment Disorder</string>
+    <string name="strategy_multisplit">Multi-Segment TCP Split</string>
+    <string name="strategy_multisplit_tlsrec">Multi-Split + TLS Record Split</string>
+    <string name="strategy_split_disorder_tlsrec">TLS Record Split + Disorder (Hybrid)</string>
+    <string name="strategy_tlsrec_sni">TLS Record Split (SNI Start)</string>
+    <string name="strategy_tlsrec_sni_mid">TLS Record Split (Mid-SNI)</string>
     <string name="tagline">Tak terlihat. Tak terhentikan.</string>
     <string name="testing">Menguji…</string>
     <string name="totalCount">Total: {count}</string>

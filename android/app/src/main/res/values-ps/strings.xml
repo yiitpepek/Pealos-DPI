@@ -104,6 +104,12 @@
     <string name="stratSplitMid">د SNI په منځ کې وېشل</string>
     <string name="stratSplitSni">په SNI کې وېشل</string>
     <string name="strategy">د تېرېدو تګلاره</string>
+    <string name="strategy_multidisorder">Multi-Segment Disorder</string>
+    <string name="strategy_multisplit">Multi-Segment TCP Split</string>
+    <string name="strategy_multisplit_tlsrec">Multi-Split + TLS Record Split</string>
+    <string name="strategy_split_disorder_tlsrec">TLS Record Split + Disorder (Hybrid)</string>
+    <string name="strategy_tlsrec_sni">TLS Record Split (SNI Start)</string>
+    <string name="strategy_tlsrec_sni_mid">TLS Record Split (Mid-SNI)</string>
     <string name="tagline">نالیدلی. نه درېدونکی.</string>
     <string name="testing">ازمویل کېږي…</string>
     <string name="totalCount">ټول: {count}</string>

@@ -29,7 +29,7 @@ val abis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
 //    STORE_BUILD, so it never asks GitHub for updates, and signed with the
 //    upload key; Play re-signs it with the same app signing key as the APK
 //    (android/PLAY_STORE.md), so either install updates the other.
-val playBuild = providers.gradleProperty("shroudly.store").orNull == "play"
+val playBuild = (providers.gradleProperty("pealos.store").orNull ?: providers.gradleProperty("shroudly.store").orNull) == "play"
 
 // Release signing comes from the environment (CI); nothing secret is in the
 // repository. ANDROID_* is the app signing key, ANDROID_UPLOAD_* the upload key.
