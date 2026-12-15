@@ -54,4 +54,4 @@ export const updateActions = {
   postpone: () => api()?.postponeUpdate?.(),
 };
 
-export const RELEASES_URL = 'https://github.com/pealos/pealos/releases/latest';
+export const RELEASES_URL = 'https://github.com/yiitpepek/Pealos-DPI/releases/latest';

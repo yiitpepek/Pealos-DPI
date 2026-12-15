@@ -987,7 +987,7 @@ export default function SettingsPanel({ active = false }) {
              style={{ color: repairState.missing && repairState.missing.length ? 'var(--warn)' : 'var(--text-dim)' }}>
             {repairState.missing && repairState.missing.length
               ? (<>{t('repairFilesMissing', { files: repairState.missing.join(', ') })}{' '}
-                  <a href="https://github.com/pealos/pealos/releases/latest" target="_blank" rel="noreferrer"
+                  <a href="https://github.com/yiitpepek/Pealos-DPI/releases/latest" target="_blank" rel="noreferrer"
                      className="font-semibold underline">{t('repairDownload')}</a></>)
               : t('repairDone')}
           </p>

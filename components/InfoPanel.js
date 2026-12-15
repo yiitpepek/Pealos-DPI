@@ -9,7 +9,9 @@ import {
 import { updateActions, useUpdate } from './useUpdate';
 
 const LOGO_SRC = './logo.png';
-const REPO_URL = 'https://github.com/pealos/pealos';
+const REPO_URL = 'https://github.com/yiitpepek/Pealos-DPI';
+// Donate link is temporarily suspended; add a URL here later to re-enable it in the Info panel.
+const DONATE_URL = '';
 
 function LinkRow({ href, Icon, label }) {
   return (
@@ -191,6 +193,7 @@ export default function InfoPanel({ dpiStatus, version: versionProp }) {
         <LinkRow href={`${REPO_URL}/releases`} Icon={FileTextIcon} label={t('linkReleases')} />
         <LinkRow href={`${REPO_URL}/issues/new`} Icon={BugIcon} label={t('linkIssues')} />
         <LinkRow href="https://codeshare.me" Icon={GlobeIcon} label={t('linkWebsite')} />
+        {DONATE_URL && <LinkRow href={DONATE_URL} Icon={GlobeIcon} label="Donate" />}
       </Section>
     </div>
   );

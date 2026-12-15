@@ -208,7 +208,7 @@ function pacEval(body) {
   // it counts as a failure (a release was turned red by one such moment).
   let body = '';
   for (let i = 0; i < 3; i++) {
-    try { body = (await SiteList.fetchThrough(P, 'https://raw.githubusercontent.com/umutxyp/Pealos/main/package.json')).body; } catch (e) { body = `error: ${e.message}`; }
+    try { body = (await SiteList.fetchThrough(P, 'https://raw.githubusercontent.com/yiitpepek/Pealos-DPI/main/package.json')).body; } catch (e) { body = `error: ${e.message}`; }
     if (/"name":\s*"pealos"/i.test(body)) break;
     if (i < 2) await new Promise((r) => setTimeout(r, 3000));
   }

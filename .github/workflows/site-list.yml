@@ -36,7 +36,9 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          if git fetch --depth=1 origin site-list 2>/dev/null; then
+          if git fetch --depth=1 origin site-list 2>/dev/null \
+            && git cat-file -e FETCH_HEAD:sites.json 2>/dev/null \
+            && git cat-file -e FETCH_HEAD:state.json 2>/dev/null; then
             git show FETCH_HEAD:sites.json > "$RUNNER_TEMP/out/sites.json"
             git show FETCH_HEAD:state.json > "$RUNNER_TEMP/out/state.json"
           fi
@@ -55,8 +57,8 @@ jobs:
           cd "$RUNNER_TEMP"
           rm -rf publish && mkdir publish && cd publish
           git init -q -b site-list
-          git config user.name "umutxyp"
-          git config user.email "69085038+umutxyp@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin "https://github.com/$REPO.git"
           git config http.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
           # --mixed: the branch's other files (adblock.txt) stay in the index

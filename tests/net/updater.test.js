@@ -224,7 +224,7 @@ const HOURS = (h) => h * 60 * 60 * 1000;
       'routes: GitHub direct, then the engine, then the own-host mirror last');
     const dl = `${Updater.RELEASES_URL}/download/latest-mac.yml`;
     t.ok(Updater.mirrorOf(dl) === `${Updater.MIRROR_URL}/latest-mac.yml`, 'a release feed URL maps to the mirror');
-    const asset = `https://github.com/umutxyp/Pealos/releases/download/v2.6.30/Pealos-2.6.30-Windows-x64-Setup.exe`;
+    const asset = `https://github.com/yiitpepek/Pealos-DPI/releases/download/v2.6.30/Pealos-2.6.30-Windows-x64-Setup.exe`;
     t.ok(Updater.mirrorOf(asset) === `${Updater.MIRROR_URL}/Pealos-2.6.30-Windows-x64-Setup.exe`, 'a release asset URL maps to the mirror');
     t.ok(Updater.mirrorOf('https://example.com/x') === 'https://example.com/x', 'an unrelated URL is left alone');
     t.ok(Updater.MIRROR_URL.startsWith('https://') && !/github\.com/.test(Updater.MIRROR_URL), 'the mirror is a non-GitHub https host');
